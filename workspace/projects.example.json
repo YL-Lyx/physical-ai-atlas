@@ -1,0 +1,28 @@
+{
+  "projects": [
+    {
+      "id": "act-aloha",
+      "name": "ACT on ALOHA sim",
+      "description": "Example: a LeRobot project inside WSL.",
+      "path": "\\\\wsl.localhost\\Ubuntu\\home\\you\\lerobot_aloha",
+      "runner": {"type": "wsl", "distro": "Ubuntu", "cwd": "/home/you/lerobot_aloha"},
+      "attach": ["act", "act/tdec"],
+      "tasks": [
+        {"id": "gpu", "label": "GPU status", "kind": "check", "command": "nvidia-smi"},
+        {"id": "train", "label": "Train ACT", "kind": "train", "command": "source .venv/bin/activate && lerobot-train --policy.type=act --dataset.repo_id=lerobot/aloha_sim_transfer_cube_human --output_dir=outputs/train/act"},
+        {"id": "eval", "label": "Evaluate in sim", "kind": "evaluate", "command": "source .venv/bin/activate && lerobot-eval --policy.path=outputs/train/act/checkpoints/last/pretrained_model --env.type=aloha --eval.n_episodes=10"}
+      ]
+    },
+    {
+      "id": "my-windows-project",
+      "name": "A project on Windows",
+      "description": "Example: commands run with cmd.exe in the folder.",
+      "path": "C:\\dev\\my-project",
+      "runner": {"type": "local"},
+      "attach": ["diffusion"],
+      "tasks": [
+        {"id": "deploy", "label": "Run on the real arm", "kind": "deploy", "command": "python deploy.py --robot real", "real_robot": true}
+      ]
+    }
+  ]
+}

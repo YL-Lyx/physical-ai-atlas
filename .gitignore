@@ -1,0 +1,5 @@
+workspace/projects.json
+workspace/runs/
+workspace/*.tmp
+__pycache__/
+*.pyc
