@@ -221,11 +221,12 @@ canvas.anim { width: 100%; height: 100%; display: block; }
 
 @media (max-width: 860px) {
   body { overflow: auto; }
-  .find { width: 150px; }
-  .toplink, .crumbs { display: none; }
+  .top { height: 84px; flex-wrap: wrap; gap: 0 12px; padding: 6px 16px; }
+  .find { flex: 1; width: auto; min-width: 0; }
+  .crumbs { order: 1; flex: 1 0 100%; min-width: 0; font-size: 13px; }
+  #stage { height: calc(100% - 84px); }
   .vh { right: 28px; }
-  .vp { top: auto; bottom: 96px; right: 16px; }
-  .vd { top: 200px; bottom: 150px; }
+  .vp { top: auto; right: 16px; }
   .co { width: min(340px, 90vw); }
   .wsb { grid-template-columns: 1fr; }
   .tree { max-height: 30vh; border-right: 0; border-bottom: 1px solid var(--panel); }

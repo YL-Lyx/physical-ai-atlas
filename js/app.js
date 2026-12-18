@@ -87,11 +87,13 @@
 
   // Keep the diagram between the header and the bottom strip, whatever their heights.
   function fit(p) {
-    if (window.innerWidth <= 860) { p.vd.style.top = p.vd.style.bottom = ''; return; }
     const top = p.vh.offsetTop + p.vh.offsetHeight + 16;
     const strip = p.vs.childElementCount ? p.vs.offsetHeight + 30 : 18;
     p.vd.style.top = top + 'px';
-    p.vd.style.bottom = strip + 'px';
+    // Narrow windows have no room beside the title, so the player sits in its own row above the strip.
+    const narrow = window.innerWidth <= 860;
+    p.vp.style.bottom = narrow ? strip + 'px' : '';
+    p.vd.style.bottom = strip + (narrow ? 48 : 0) + 'px';
   }
 
   function mount(spec, parts, onGo, label) {

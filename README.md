@@ -1,5 +1,7 @@
 # Physical AI Atlas
 
+**Open it: https://yl-lyx.github.io/physical-ai-atlas/**
+
 A zoomable map of robotics and physical AI for people new to the field. It starts with the one loop every robot brain runs, and lets you zoom in step by step down to the modules of individual models and the code, experiments and runs that implement them.
 
 ```

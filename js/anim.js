@@ -364,7 +364,7 @@
     const tgt = [], act = [];
     for (let s = t - span; s <= t; s += 0.01) {
       tgt.push([X(s), yc - target(s)]);
-      act.push([X(s), yc - (target(s - 0.06) + 4 * Math.sin((s - 0.06) * 31) * Math.exp(-((s * 10) % 1) * 3))]);
+      act.push([X(s), yc - (target(s - 0.06) + 4 * Math.sin((s - 0.06) * 31) * Math.exp(-(s * 10 - Math.floor(s * 10)) * 3))]);
     }
     k.poly(tgt, C.red, 1.4, [5, 4]);
     k.poly(act, C.ink, 2.2);
@@ -372,7 +372,7 @@
     for (let s = Math.ceil((t - span) * 100) / 100; s <= t; s += 0.01) k.poly([[X(s), 352], [X(s), 360]], C.ink, 1, null, 0.5);
     for (let s = Math.ceil((t - span) * 10) / 10; s <= t; s += 0.1) k.poly([[X(s), 364], [X(s), 378]], C.red, 2);
     k.text('red dots: new target from the policy every 100 ms (10 Hz)', 450, 30, { size: 13, color: C.red, align: 'center' });
-    k.text('black: the joint, corrected by the servo every few ms (here 100 Hz drawn; real arms 125–1000 Hz)', 450, 400, { size: 13, align: 'center' });
+    k.text('solid line: the joint, corrected by the servo every few ms (here 100 Hz drawn; real arms 125–1000 Hz)', 450, 400, { size: 13, align: 'center' });
   };
 
   function run(canvas, name) {
